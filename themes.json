@@ -1,0 +1,17 @@
+[
+{"clue":"Raising the bar","spangram":"CHOCOLATE","pool":["CARAMEL","NOUGAT","TRUFFLE","WAFER","PRALINE","HAZELNUT","FUDGE","TOFFEE","GANACHE","COCOA"]},
+{"clue":"Golden state of mind","spangram":"CALIFORNIA","pool":["HOLLYWOOD","YOSEMITE","MALIBU","REDWOODS","NAPA","OAKLAND","SURFING","TAHOE","BERKELEY","FRESNO"]},
+{"clue":"Out of this world","spangram":"SOLARSYSTEM","pool":["MERCURY","VENUS","EARTH","MARS","JUPITER","SATURN","URANUS","NEPTUNE","COMET","ASTEROID","MOON","PLUTO"]},
+{"clue":"Fresh from the oven","spangram":"BAKEDGOODS","pool":["CROISSANT","MUFFIN","BAGEL","SCONE","BROWNIE","ECLAIR","DANISH","STRUDEL","COOKIE","PRETZEL"]},
+{"clue":"Using your noodle","spangram":"PASTASHAPES","pool":["PENNE","RIGATONI","FUSILLI","LINGUINE","ORZO","FARFALLE","ZITI","MACARONI","RAVIOLI","SPAGHETTI"]},
+{"clue":"Howzat!","spangram":"CRICKETMATCH","pool":["WICKET","BATSMAN","BOWLER","UMPIRE","GOOGLY","YORKER","STUMPS","INNINGS","BOUNDARY","OVER","RUNS"]},
+{"clue":"Written in the stars","spangram":"ZODIACSIGNS","pool":["ARIES","TAURUS","GEMINI","CANCER","VIRGO","LIBRA","SCORPIO","PISCES","AQUARIUS","CAPRICORN"]},
+{"clue":"It all plays out in black and white","spangram":"CHESSBOARD","pool":["KNIGHT","BISHOP","QUEEN","ROOK","PAWN","KING","CASTLE","GAMBIT","STALEMATE","ENDGAME"]},
+{"clue":"Making a splash","spangram":"UNDERTHESEA","pool":["OCTOPUS","DOLPHIN","SHARK","WHALE","SQUID","CORAL","SEAHORSE","JELLYFISH","LOBSTER","TURTLE","URCHIN"]},
+{"clue":"The show must go on","spangram":"BROADWAY","pool":["HAMILTON","WICKED","CABARET","CHICAGO","EVITA","ANNIE","GREASE","HAIRSPRAY","RENT","OLIVER","PIPPIN","CATS"]},
+{"clue":"Season’s greetings","spangram":"SPICERACK","pool":["CUMIN","TURMERIC","PAPRIKA","CINNAMON","CLOVE","NUTMEG","CARDAMOM","SAFFRON","GINGER","CORIANDER"]},
+{"clue":"Fancy footwork","spangram":"DANCEFLOOR","pool":["TANGO","WALTZ","SALSA","FOXTROT","RUMBA","SWING","DISCO","POLKA","SAMBA","QUICKSTEP","BALLET","BHANGRA"]},
+{"clue":"Band together","spangram":"INSTRUMENTS","pool":["GUITAR","VIOLIN","CELLO","HARP","BANJO","PIANO","TRUMPET","FLUTE","OBOE","TUBA","CLARINET"]},
+{"clue":"Some assembly required","spangram":"TOOLBOX","pool":["HAMMER","WRENCH","PLIERS","SCREWDRIVER","CHISEL","DRILL","LEVEL","RATCHET","SANDER","CLAMP"]},
+{"clue":"Take cover!","spangram":"STORMYWEATHER","pool":["HAIL","SLEET","THUNDER","LIGHTNING","DOWNPOUR","BLIZZARD","SQUALL","GALE","TORNADO","DRIZZLE"]}
+]

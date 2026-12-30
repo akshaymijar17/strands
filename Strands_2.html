@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zigzag Word Puzzle</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(8, 50px); gap: 5px; justify-content: center; margin-top: 20px; }
+        .cell { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border: 1px solid #000; font-size: 20px; font-family: monospace; cursor: pointer; }
+        .selected { background-color: lightblue; }
+        .found { background-color: lightgreen; }
+        .highlighted { background-color: yellow; }
+        #wordList { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Zigzag Word Puzzle</h1>
+    <div id="gridContainer">
+        <div class="grid" id="grid"></div>
+        <div id="wordList"><strong>Find these words:</strong> <span id="words"></span></div>
+    </div>
+
+    <script>
+        const gridWidth = 8;
+        const gridHeight = 6;
+        let selectedCells = [];
+        let foundWords = new Set();
+        const wordsList = ["Caramel", "Chocolate", "Nougat", "Crunchy", "Wrapper", "Indulgence", "Biscuit"];
+        const directions = [
+            { dr: 0, dc: 1 }, // Horizontal
+            { dr: 1, dc: 0 }, // Vertical
+            { dr: 1, dc: 1 }, // Diagonal-right
+            { dr: 1, dc: -1 } // Diagonal-left
+        ];
+
+        function createEmptyGrid() {
+            return Array.from({ length: gridHeight }, () => Array(gridWidth).fill(null));
+        }
+
+        function fillEmptyCells(grid) {
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for (let r = 0; r < gridHeight; r++) {
+                for (let c = 0; c < gridWidth; c++) {
+                    if (grid[r][c] === null) {
+                        grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+                    }
+                }
+            }
+        }
+
+        function renderGrid(grid) {
+            const gridContainer = document.getElementById("grid");
+            gridContainer.innerHTML = "";
+            for (let r = 0; r < gridHeight; r++) {
+                for (let c = 0; c < gridWidth; c++) {
+                    const cellDiv = document.createElement("div");
+                    cellDiv.className = "cell";
+                    cellDiv.textContent = grid[r][c];
+                    cellDiv.dataset.row = r;
+                    cellDiv.dataset.col = c;
+                    cellDiv.addEventListener("click", selectCell);
+                    gridContainer.appendChild(cellDiv);
+                }
+            }
+        }
+
+        function selectCell(event) {
+            const cell = event.target;
+            if (cell.classList.contains("selected")) {
+                cell.classList.remove("selected");
+                selectedCells = selectedCells.filter(c => c !== cell);
+            } else {
+                const lastSelected = selectedCells[selectedCells.length - 1];
+                if (selectedCells.length === 0 || isAdjacent(lastSelected, cell)) {
+                    cell.classList.add("selected");
+                    selectedCells.push(cell);
+                }
+            }
+        }
+
+        function isAdjacent(cell1, cell2) {
+            if (!cell1 || !cell2) return true;
+            const row1 = parseInt(cell1.dataset.row);
+            const col1 = parseInt(cell1.dataset.col);
+            const row2 = parseInt(cell2.dataset.row);
+            const col2 = parseInt(cell2.dataset.col);
+            return (
+                Math.abs(row1 - row2) <= 1 &&
+                Math.abs(col1 - col2) <= 1
+            );
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" && selectedCells.length > 0) {
+                let formedWord = selectedCells.map(cell => cell.textContent).join("");
+                if (wordsList.includes(formedWord)) {
+                    selectedCells.forEach(cell => cell.classList.add("found"));
+                    foundWords.add(formedWord);
+                }
+                selectedCells.forEach(cell => cell.classList.remove("selected"));
+                selectedCells = [];
+            } else if (event.key === "Escape") {
+                selectedCells.forEach(cell => cell.classList.remove("selected"));
+                selectedCells = [];
+            }
+        });
+
+        function canPlaceWord(word, r, c, direction, grid) {
+            for (let i = 0; i < word.length; i++) {
+                const nr = r + i * direction.dr;
+                const nc = c + i * direction.dc;
+                if (nr < 0 || nr >= gridHeight || nc < 0 || nc >= gridWidth || (grid[nr][nc] !== null && grid[nr][nc] !== word[i])) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function placeWord(word, r, c, direction, grid) {
+            for (let i = 0; i < word.length; i++) {
+                const nr = r + i * direction.dr;
+                const nc = c + i * direction.dc;
+                grid[nr][nc] = word[i];
+            }
+        }
+
+        function generateGrid() {
+            let grid = createEmptyGrid();
+            for (let word of wordsList) {
+                let placed = false;
+                for (let attempt = 0; attempt < 100; attempt++) {
+                    const r = Math.floor(Math.random() * gridHeight);
+                    const c = Math.floor(Math.random() * gridWidth);
+                    const dir = directions[Math.floor(Math.random() * directions.length)];
+                    if (canPlaceWord(word, r, c, dir, grid)) {
+                        placeWord(word, r, c, dir, grid);
+                        placed = true;
+                        console.log(`Placed word: ${word} at (${r}, ${c}) in direction (${dir.dr}, ${dir.dc})`);
+                        break;
+                    }
+                }
+                if (!placed) {
+                    console.warn(`Could not place word: ${word}`);
+                }
+            }
+
+            fillEmptyCells(grid);
+            renderGrid(grid);
+            document.getElementById("words").innerHTML = wordsList.join(", ");
+        }
+
+        generateGrid();
+    </script>
+</body>
+</html>
